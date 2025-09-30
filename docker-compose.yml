@@ -1,0 +1,14 @@
+
+services:
+  streamlit:
+    build: .
+    container_name: youtube_take
+    ports:
+      - "8501:8501"
+    volumes:
+      - .:/app
+      - ./downloads:/app/downloads
+    environment:
+      - STREAMLIT_SERVER_HEADLESS=true
+      - STREAMLIT_SERVER_PORT=8501
+      - STREAMLIT_SERVER_ENABLECORS=false
